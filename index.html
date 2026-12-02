@@ -3,6 +3,546 @@
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keli He | Homepage</title>
+
+  <style>
+    :root {
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #1d4ed8;
+      --accent-dark: #1e40af;
+      --accent-soft: #eff4ff;
+      --bg: #ffffff;
+      --soft: #f6f7f9;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+      --shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+      --shadow-hover: 0 8px 24px rgba(16, 24, 40, 0.10);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ===== Top navigation ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 32px;
+      align-items: start;
+      padding: 24px 0 8px;
+    }
+
+    .profile-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #60a5fa);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .profile-card h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .profile-title {
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .profile-affil {
+      margin: 0 0 18px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .contact-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      word-break: break-all;
+    }
+    .contact-list a:hover { color: var(--accent); }
+
+    .contact-list svg {
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+      fill: var(--muted);
+    }
+
+    .hero-bio p {
+      margin: 0 0 14px;
+      font-size: 16px;
+      color: #374151;
+    }
+
+    .quick-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .fact-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* ===== Sections ===== */
+    section { margin-top: 48px; }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 22px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--soft);
+      color: #374151;
+      font-size: 14px;
+    }
+
+    /* ===== Publication card ===== */
+    .pub-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .pub-card:hover { box-shadow: var(--shadow-hover); }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-venue {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .badge-ccf {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #a7f3d0;
+    }
+
+    .pub-title {
+      margin: 0 0 8px;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    .pub-authors {
+      margin: 0 0 4px;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .pub-venue {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pub-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .pub-desc strong { color: var(--text); }
+
+    .pub-fig {
+      margin: 0 0 18px;
+      padding: 16px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .pub-fig picture,
+    .pub-fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .fig-caption {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .pub-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      background: #fff;
+    }
+
+    .btn-pdf:hover {
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    /* ===== Education ===== */
+    .edu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .edu-item {
+      display: flex;
+      gap: 16px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--soft);
+    }
+
+    .edu-item .dot {
+      flex: 0 0 auto;
+      width: 10px;
+      height: 10px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .edu-item strong { font-size: 16px; }
+    .edu-item .edu-meta { color: var(--muted); font-size: 14px; }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .profile-card { max-width: 320px; margin: 0 auto; }
+
+      .nav-inner { padding: 14px 16px; gap: 10px; }
+      .nav-brand { font-size: 16px; }
+      .nav-links { display: none; }
+
+      .pub-card { padding: 20px 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top">Keli He</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Pubs</a>
+        <a href="#education">Edu</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+    <!-- ===== Hero ===== -->
+    <div class="hero">
+      <div class="profile-card">
+        <div class="avatar">KH</div>
+        <h1>Keli He</h1>
+        <p class="profile-title">Ph.D. Student in Artificial Intelligence</p>
+        <p class="profile-affil">National University of Defense Technology</p>
+
+        <div class="contact-list">
+          <a href="mailto:hekeli@nudt.edu.cn">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6.3l8 5 8-5v1.94Z"/></svg>
+            hekeli@nudt.edu.cn
+          </a>
+          <a href="mailto:19839351014@163.com">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4.24-8 5-8-5V6.3l8 5 8-5v1.94Z"/></svg>
+            19839351014@163.com
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-bio" id="about">
+        <p>
+          I am a Ph.D. student at the National University of Defense Technology.
+          My research interests include natural language processing, machine
+          learning, large language models, and knowledge editing.
+        </p>
+        <p>
+          I am particularly interested in understanding and improving the
+          reliability, adaptability, and reasoning ability of large language
+          models.
+        </p>
+        <div class="quick-facts">
+          <span class="fact-chip">Knowledge Editing</span>
+          <span class="fact-chip">LLM Reliability</span>
+          <span class="fact-chip">Mechanistic Analysis</span>
+          <span class="fact-chip">Multi-hop Reasoning</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Research Interests ===== -->
+    <section id="research">
+      <h2>Research Interests</h2>
+      <div class="tags">
+        <span class="tag">Natural Language Processing</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Large Language Models</span>
+        <span class="tag">Knowledge Editing</span>
+      </div>
+    </section>
+
+    <!-- ===== Publications ===== -->
+    <section id="publications">
+      <h2>Publications</h2>
+
+      <div class="pub-card">
+        <div class="badges">
+          <span class="badge badge-venue">AAAI 2027</span>
+          <span class="badge badge-ccf">CCF-A</span>
+        </div>
+
+        <p class="pub-title">
+          RSR-Edit: Suppressing Contextual Knowledge Rollback via Stage-Specific
+          Refinement
+        </p>
+
+        <p class="pub-authors">
+          Keli He, <em>[co-authors to be filled]</em>
+        </p>
+
+        <p class="pub-venue">
+          Proceedings of the 41st AAAI Conference on Artificial Intelligence
+          (AAAI 2027), a CCF-A tier venue.
+        </p>
+
+        <p class="pub-desc">
+          Knowledge editing updates specific factual associations in large language
+          models without full retraining, but an edited model may revert to the
+          old answer when the prompt is preceded by context that mentions the
+          outdated fact — a phenomenon called <strong>contextual knowledge
+          rollback</strong>. Through stage-specific interventions, we provide
+          evidence consistent with a three-stage account of rollback: early-layer
+          subject MLP-key representations are altered by the old-fact prefix,
+          middle-layer attention propagates the drift toward the prediction
+          position, and late-layer attention contributes to extracting the old
+          answer. Guided by this account, we propose <strong>RSR-Edit</strong>, a
+          stage-specific post-edit refinement framework for locate-then-edit
+          methods. It assigns a targeted objective to each stage
+          (<em>L<sub>early</sub></em>, <em>L<sub>mid</sub></em>,
+          <em>L<sub>late</sub></em>), coordinates their optimization with ordered
+          gradient scheduling, and keeps all parameter updates within the base
+          editor's editable scope. Experiments across five editors, three model
+          backbones, two datasets, and three prefix types show that RSR-Edit
+          generally suppresses rollback while preserving clean-edit efficacy and
+          generalization.
+        </p>
+
+        <div class="pub-fig">
+          <picture>
+            <source srcset="assets/rsr-edit-framework.svg" type="image/svg+xml">
+            <img src="assets/rsr-edit-framework.png" alt="RSR-Edit framework overview">
+          </picture>
+          <p class="fig-caption">
+            Figure 1: Overview of RSR-Edit. Given the edit request and
+            localization input, the base editor produces an edited model;
+            rollback-related components are localized at the early, middle, and
+            late stages, and three stage-specific objectives are coordinated
+            within the editable scope S_e. The refined model retains the edit on
+            clean prompts and suppresses rollback under old-fact prefixes.
+          </p>
+        </div>
+
+        <div class="pub-actions">
+          <!-- 手动替换 href="#" 为论文 PDF 地址（仓库相对路径或外部链接） -->
+          <a class="btn-pdf" href="#">PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Education ===== -->
+    <section id="education">
+      <h2>Education</h2>
+      <ul class="edu-list">
+        <li class="edu-item">
+          <span class="dot"></span>
+          <div>
+            <strong>Ph.D. Student</strong>, National University of Defense
+            Technology.
+            <div class="edu-meta">Artificial Intelligence / Natural Language Processing</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      Last updated: December 2026.
+    </footer>
+  </main>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Keli He</title>
 
   <style>
