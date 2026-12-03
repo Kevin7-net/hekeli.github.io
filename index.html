@@ -489,25 +489,15 @@
         </p>
 
         <p class="pub-desc">
-          Knowledge editing updates specific factual associations in large language
-          models without full retraining, but an edited model may revert to the
-          old answer when the prompt is preceded by context that mentions the
-          outdated fact — a phenomenon called <strong>contextual knowledge
-          rollback</strong>. Through stage-specific interventions, we provide
-          evidence consistent with a three-stage account of rollback: early-layer
-          subject MLP-key representations are altered by the old-fact prefix,
-          middle-layer attention propagates the drift toward the prediction
-          position, and late-layer attention contributes to extracting the old
-          answer. Guided by this account, we propose <strong>Rollback-Suppressing Refinement (RSR-Edit)</strong>, a
-          stage-specific post-edit refinement framework for locate-then-edit
-          methods. It assigns a targeted objective to each stage
-          (<em>L<sub>early</sub></em>, <em>L<sub>mid</sub></em>,
-          <em>L<sub>late</sub></em>), coordinates their optimization with ordered
-          gradient scheduling, and keeps all parameter updates within the base
-          editor's editable scope. Experiments across five editors, three model
-          backbones, two datasets, and three prefix types show that RSR-Edit
-          generally suppresses rollback while preserving clean-edit efficacy and
-          generalization.
+          Knowledge editing updates specific factual associations in large language models without full retraining, but an edited model may revert to the
+          old answer when the prompt is preceded by context that mentions the outdated fact — a phenomenon called <strong>contextual knowledge
+          rollback</strong>. Using stage-specific interventions, we obtain evidence supporting a three-stage account of rollback: early-layer
+          subject MLP-key representations are altered by the old-fact prefix, middle-layer attention propagates the drift toward the prediction
+          position, and late-layer attention contributes to extracting the old answer. Guided by this account, we propose <strong>Rollback-Suppressing Refinement (RSR-Edit)</strong>, a
+          stage-specific post-edit refinement framework for locate-then-edit methods. It assigns a targeted objective to each stage
+          (<em>L<sub>early</sub></em>, <em>L<sub>mid</sub></em>, <em>L<sub>late</sub></em>), coordinates their optimization with ordered
+          gradient scheduling, and keeps all parameter updates within the base editor's editable scope. Experiments across five editors, three model
+          backbones, two datasets, and three prefix types show that RSR-Edit generally suppresses rollback while preserving clean-edit efficacy and generalization.
         </p>
 
         <div class="pub-fig">
